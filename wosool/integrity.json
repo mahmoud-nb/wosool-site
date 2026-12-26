@@ -1,0 +1,15 @@
+{
+  "version": "2.3.0",
+  "loader": "wosool.js",
+  "ui": "wosool-ui.088a1c1803.js",
+  "files": {
+    "assets/fonts/OpenDyslexic-Regular.otf": "sha384-VB7tu78OVByCClEjvPQGuzEObk5tmoVO6koIz3l4pEO74mfGdHqxMNpL9h4jOcFE",
+    "assets/fonts/Tel1.050-LICENSE.txt": "sha384-GSbhJtjUfQkceGz/pKksUfZcxKOjCr6AMj9W5mQuAuriwF0gRizO9VrMDKiMzaBp",
+    "assets/fonts/Tel1.050.woff2": "sha384-NfdNskwwaple6//GevF1Hom+JWcNoKtsjsGFAMeIk/l9qflfCLBcglyKLdt4T/4q",
+    "assets/fonts/WosoolArabicSigns0.1.woff2": "sha384-hpb/Co/qUlH0u8aiywpBLJR8T0xdmAWdPdL8thQi1QcmPseGlct+pIq6qEsq7f7T",
+    "assets/fonts/WosoolFrenchSigns0.1.woff2": "sha384-vnj9vKxlGgS3bTVQW4L1oa8atIoTARIi9PLmagm8T/AWOWTnDF/WTnuwnb7pBJb9",
+    "usage-report.schema.json": "sha384-+pLfps2NyI84+QZfa+dGIbGi6UmMjgboiiSqDkq6FthiDUTaPtI5cVG/E6J8jqCa",
+    "wosool-ui.088a1c1803.js": "sha384-7CzDPQl1Wwq3GGT00hWM7RRTc0zjvG7i0yr3lqswO3KlRecgXyHhxkNcCYLQYqF1",
+    "wosool.js": "sha384-+Kk/8I5NkJDe7JVGWmeXKcRCaWx+0FRF89x/pJfTCstXFwrj3/WVD8Ffo3yXXRD+"
+  }
+}

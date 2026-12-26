@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wosool usage report, format 1",
+  "description": "Anonymous usage report of the Wosool accessibility widget for one page view, sent by the browser to the site’s own API (POST, JSON in a text/plain body). Reports are cumulative: keep the one with the highest seq for each view.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "view",
+    "seq",
+    "host",
+    "widget",
+    "screen",
+    "lang",
+    "restored",
+    "opened",
+    "changes",
+    "readAloud",
+    "profiles",
+    "settings"
+  ],
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Format version."
+    },
+    "view": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "description": "Random identifier of the page view (UUID v4), never stored: it links neither two pages nor two visits."
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Report number for this page view."
+    },
+    "host": {
+      "type": "string",
+      "maxLength": 253,
+      "description": "Host name of the page."
+    },
+    "widget": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Wosool version."
+    },
+    "screen": {
+      "enum": [
+        "small",
+        "large"
+      ],
+      "description": "Window narrower than 768 CSS pixels, or not."
+    },
+    "lang": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z]{2,3}(-[a-z0-9]{1,8})*$",
+      "description": "Language of the widget (BCP 47, lower case)."
+    },
+    "restored": {
+      "type": "boolean",
+      "description": "The page opened with preferences already saved by the visitor."
+    },
+    "opened": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Times the panel was opened."
+    },
+    "changes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Settings and profiles changed."
+    },
+    "readAloud": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Times reading aloud was started."
+    },
+    "profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "lowVision",
+          "colorBlind",
+          "dyslexia",
+          "adhd",
+          "cognitive",
+          "seizure",
+          "motor",
+          "seniors"
+        ]
+      },
+      "description": "Active profiles."
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Effective settings that differ from their default value.",
+      "properties": {
+        "textScale": {
+          "enum": [
+            110,
+            125,
+            150,
+            175,
+            200
+          ]
+        },
+        "lineHeight": {
+          "enum": [
+            1.5,
+            1.8,
+            2
+          ]
+        },
+        "letterSpacing": {
+          "enum": [
+            0.12,
+            0.2
+          ]
+        },
+        "wordSpacing": {
+          "enum": [
+            0.16,
+            0.32
+          ]
+        },
+        "readableFont": {
+          "enum": [
+            "legible",
+            "dyslexia"
+          ]
+        },
+        "textAlign": {
+          "enum": [
+            "start",
+            "center"
+          ]
+        },
+        "fingerspelling": {
+          "enum": [
+            "word",
+            "page"
+          ]
+        },
+        "contrast": {
+          "enum": [
+            "dark",
+            "light",
+            "high"
+          ]
+        },
+        "saturation": {
+          "enum": [
+            "low",
+            "high",
+            "monochrome"
+          ]
+        },
+        "colorVision": {
+          "enum": [
+            "protanopia",
+            "deuteranopia",
+            "tritanopia"
+          ]
+        },
+        "highlightLinks": {
+          "enum": [
+            true
+          ]
+        },
+        "highlightHeadings": {
+          "enum": [
+            true
+          ]
+        },
+        "focusHighlight": {
+          "enum": [
+            true
+          ]
+        },
+        "bigCursor": {
+          "enum": [
+            "black",
+            "white"
+          ]
+        },
+        "readingGuide": {
+          "enum": [
+            true
+          ]
+        },
+        "readingMask": {
+          "enum": [
+            true
+          ]
+        },
+        "stopMotion": {
+          "enum": [
+            true
+          ]
+        },
+        "muteMedia": {
+          "enum": [
+            true
+          ]
+        },
+        "hideImages": {
+          "enum": [
+            true
+          ]
+        }
+      }
+    },
+    "path": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Page path, without query or fragment (includePath option only)."
+    }
+  }
+}
